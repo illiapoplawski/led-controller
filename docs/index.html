@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedtime fade</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; accent-color: #a5623f; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d0a09; color: #b8a99f; font: 16px/1.5 system-ui, sans-serif; }
+  main { width: min(23rem, calc(100vw - 2.5rem)); padding: 1.5rem 0; }
+  h1 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+  #status { margin: 0 0 1.25rem; color: #93847b; }
+  #track { height: .75rem; border-radius: 1rem; background: #1c1614; overflow: hidden; margin-bottom: 1.5rem; }
+  #glow { height: 100%; }
+  label { display: grid; grid-template-columns: 1fr auto; margin-bottom: 1.1rem; }
+  label input[type=range] { grid-column: 1 / -1; width: 100%; margin: .4rem 0 0; }
+  input[type=range] { appearance: none; height: 1.25rem; background: linear-gradient(#40342e 0 0) center / 100% 4px no-repeat; }
+  input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #a5623f; }
+  output { font-variant-numeric: tabular-nums; }
+  input[type=color] { width: 4rem; height: 2rem; padding: 2px; border: 1px solid #40342e; border-radius: 6px; background: none; }
+  select, button { font: inherit; color: inherit; background: #1c1614; border: 1px solid #40342e; border-radius: 6px; padding: .5rem .8rem; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+  #toggle { background: #4a2c1e; color: #ecdcd2; }
+  #dark { grid-column: 1 / -1; }
+  #blackout { position: fixed; inset: 0; background: #000; cursor: none; }
+  [hidden] { display: none !important; }
+  button:disabled { opacity: .45; }
+  :focus-visible { outline: 2px solid #c98560; outline-offset: 2px; }
+</style>
+<main>
+  <h1>Bedtime fade</h1>
+  <p id="status" role="status"></p>
+  <div id="track" aria-hidden="true"><div id="glow"></div></div>
+  <label>Colour <input type="color" id="color" value="#ff0000"></label>
+  <label>Brightest point <output id="highOut"></output><input type="range" id="high" min="5" max="100" value="35"></label>
+  <label>Dimmest point <output id="lowOut"></output><input type="range" id="low" min="0" max="60" value="8"></label>
+  <label>One full fade in and out <output id="periodOut"></output><input type="range" id="period" min="4" max="60" value="14"></label>
+  <label>Turn off after
+    <select id="timer">
+      <option value="0">Never</option><option value="15">15 min</option><option value="30">30 min</option>
+      <option value="60">1 hour</option><option value="120">2 hours</option><option value="480">8 hours</option>
+    </select>
+  </label>
+  <div class="actions"><button id="connect">Connect</button><button id="toggle" disabled>Start fade</button>
+    <button id="dark" hidden>Dark screen (tap to come back)</button></div>
+</main>
+<div id="blackout" hidden></div>
+<script type="module" src="app.js"></script>
+</html>
